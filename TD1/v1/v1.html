@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TD1</title>
+</head>
+
+<body>
+
+    <header>
+        <img src="logo.png" alt="Logo du serveur" width="80">
+        <h1>Serveur Sécurité - Monitoring</h1>
+    </header>
+
+    <section>
+        <h2>Alertes de sécurité</h2>
+
+        <table border="1">
+            <caption>Liste des alertes détectées</caption>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Adresse IP source</th>
+                    <th>Type d’alerte</th>
+                    <th>Niveau de sévérité</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>001</td>
+                    <td>03/05/2026</td>
+                    <td>192.168.1.10</td>
+                    <td>Intrusion</td>
+                    <td>Élevée</td>
+                </tr>
+
+                <tr>
+                    <td>002</td>
+                    <td>03/05/2026</td>
+                    <td>10.0.0.5</td>
+                    <td>Scan de port</td>
+                    <td>Moyenne</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <section>
+        <h2>Ajouter une règle</h2>
+
+        <form method="post" action="/ajouter-alerte">
+            <div>
+                <label for="port">Port :</label>
+                <input 
+                    type="number" 
+                    id="port" 
+                    name="port" 
+                    required>
+            </div>
+
+            <div>
+                <label for="ip-source">IP Source :</label>
+                <input 
+                    type="text" 
+                    id="ip-source" 
+                    name="ip-source" 
+                    required>
+            </div>
+
+            <div>
+                <label for="type-alerte">Type d’alerte :</label>
+                <select id="type-alerte" name="type-alerte">
+                    <option value="intrusion">Intrusion</option>
+                    <option value="scan-port">Scan de port</option>
+                    <option value="malware">Malware</option>
+                    <option value="connexion-suspecte">Connexion suspecte</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="severite">Niveau de sévérité :</label>
+                <select id="severite" name="severite">
+                    <option value="faible">Faible</option>
+                    <option value="moyenne">Moyenne</option>
+                    <option value="elevee">Élevée</option>
+                    <option value="critique">Critique</option>
+                </select>
+            </div>
+
+            <p>Action:</p>
+            <div>
+                <input 
+                    type="radio" 
+                    id="autoriser" 
+                    name="action" 
+                    value="autoriser">
+                <label for="autoriser">Autoriser</label>
+            </div>
+
+            <div>
+                <input 
+                    type="radio" 
+                    id="bloquer" 
+                    name="action" 
+                    value="bloquer">
+                <label for="bloquer">Bloquer</label>
+            </div>
+
+            <button type="submit">Ajouter</button>
+
+        </form>
+    </section>
+
+    <section>
+        <h2>Veille sécurité</h2>
+        <article>
+            <h3>Nouvelle faille détectée</h3>
+            <p>
+                Une vulnérabilité critique a été identifiée sur certains serveurs web.
+                Elle peut permettre à un attaquant d’accéder à des ressources sensibles.
+            </p>
+            <a href="https://www.cert.ssi.gouv.fr/" target="_blank">
+                Lire le rapport
+            </a>
+        </article>
+
+        <article>
+            <h3>Mise à jour de sécurité</h3>
+            <p>
+                Un correctif important est disponible pour plusieurs systèmes Linux.
+                Il est recommandé de mettre les serveurs à jour rapidement.
+            </p>
+            <a href="https://www.ssi.gouv.fr/" target="_blank">
+                Voir les détails
+            </a>
+        </article>
+
+    </section>
+
+</body>
+</html>
